@@ -11,7 +11,7 @@ public sealed partial class PaperBoundUserInterface
 
     private void OnTyping()
     {
-        _typing.ClientAlternateTyping(TypingIndicator);
+        _typing.ClientChangedChatText(TypingIndicator);
     }
 
     private void OnSubmit()

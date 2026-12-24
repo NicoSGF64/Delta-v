@@ -3,11 +3,12 @@ using Content.Shared.Chat.TypingIndicator;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Timing;
+using Robust.Shared.Prototypes; // DeltaV
 
 namespace Content.Client.Chat.TypingIndicator;
 
 // Client-side typing system tracks user input in chat box
-public sealed partial class TypingIndicatorSystem : SharedTypingIndicatorSystem // DeltaV - Made partial
+public sealed class TypingIndicatorSystem : SharedTypingIndicatorSystem
 {
     [Dependency] private IGameTiming _time = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
@@ -23,10 +24,9 @@ public sealed partial class TypingIndicatorSystem : SharedTypingIndicatorSystem 
         base.Initialize();
 
         Subs.CVar(_cfg, CCVars.ChatShowTypingIndicator, OnShowTypingChanged);
-        InitializeAlternateTyping(); // DeltaV
     }
 
-    public void ClientChangedChatText()
+    public void ClientChangedChatText(ProtoId<TypingIndicatorPrototype>? protoId = null) // DeltaV - Add an optional override for the bubble
     {
         // don't update it if player don't want to show typing indicator
         if (!_cfg.GetCVar(CCVars.ChatShowTypingIndicator))
@@ -34,7 +34,7 @@ public sealed partial class TypingIndicatorSystem : SharedTypingIndicatorSystem 
 
         // client typed something - show typing indicator
         _isClientTyping = true;
-        ClientUpdateTyping();
+        ClientUpdateTyping(protoId); // DeltaV
         _lastTextChange = _time.CurTime;
     }
 
@@ -80,7 +80,7 @@ public sealed partial class TypingIndicatorSystem : SharedTypingIndicatorSystem 
         }
     }
 
-    private void ClientUpdateTyping()
+    private void ClientUpdateTyping(ProtoId<TypingIndicatorPrototype>? protoId = null) // DeltaV - Add an optional override for the bubble
     {
         // check if player controls any pawn
         if (_playerManager.LocalEntity == null)
@@ -91,7 +91,7 @@ public sealed partial class TypingIndicatorSystem : SharedTypingIndicatorSystem 
             state = _isClientTyping ? TypingIndicatorState.Typing : TypingIndicatorState.Idle;
 
         // send a networked event to server
-        RaisePredictiveEvent(new TypingChangedEvent(state));
+        RaisePredictiveEvent(new TypingChangedEvent(state, protoId)); // DeltaV
     }
 
     private void OnShowTypingChanged(bool showTyping)

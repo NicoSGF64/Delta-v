@@ -41,7 +41,7 @@ public sealed partial class AACBoundUserInterface : BoundUserInterface
 
     private void OnTyping()
     {
-        _typing.ClientAlternateTyping(AACTypingIndicator);
+        _typing.ClientChangedChatText(AACTypingIndicator);
     }
 
     private void OnSubmit()

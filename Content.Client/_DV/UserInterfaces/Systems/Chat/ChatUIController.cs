@@ -90,20 +90,20 @@ public sealed partial class ChatUIController : IOnSystemChanged<CharacterInfoSys
         switch (channel)
         {
             case ChatSelectChannel.Whisper:
-                _typingIndicator?.ClientAlternateTyping(WhisperID);
+                _typingIndicator?.ClientChangedChatText(WhisperID);
                 break;
 
             case ChatSelectChannel.Radio:
-                _typingIndicator?.ClientAlternateTyping(RadioID);
+                _typingIndicator?.ClientChangedChatText(RadioID);
                 break;
 
             case ChatSelectChannel.Emotes:
-                _typingIndicator?.ClientAlternateTyping(EmoteID);
+                _typingIndicator?.ClientChangedChatText(EmoteID);
                 break;
 
             case ChatSelectChannel.LOOC:
             case ChatSelectChannel.OOC:
-                _typingIndicator?.ClientAlternateTyping(OocID);
+                _typingIndicator?.ClientChangedChatText(OocID);
                 break;
 
             default:
